@@ -3,7 +3,7 @@
     "title": "官方公告",
     "desc": "查看协会招新通知、重要赛事报名、放假安排等官方信息。",
     "icon": "fa-bullhorn",
-    "link": "./notice.html",
+    "link": "https://qiufen223.github.io/BHU_EIA/notice.html",
     "color": "purple"
   },
   {
@@ -11,7 +11,7 @@
     "desc": "查看本机节点与其他节点的连通情况，帮助排查网络问题。",
     "icon": "fa-network-wired",
     "img": "images/favicon_multi.png",
-    "link": "./FenLei/speedtest.html",
+    "link": "https://qiufen223.github.io/BHU_EIA/FenLei/speedtest.html",
     "color": "blue"
   }
 ]
