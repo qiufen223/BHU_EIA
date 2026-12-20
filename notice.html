@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>公告动态 - 电气创新协会</title>
+    <meta name="description" content="电气创新协会公告动态：纳新宣讲、赛事喜报、集训通知、协会换届等官方信息发布。">
+    <link rel="icon" type="image/png" href="images/favicon_multi.png">
     <style>
         /* ================= 基础重置 ================= */
         * {
@@ -327,6 +329,8 @@
         .tag-label.blue { background: rgba(0, 210, 255, 0.1); color: #00d2ff; }
         .tag-label.green { background: rgba(0, 255, 170, 0.1); color: #00ffaa; }
         .tag-label.orange { background: rgba(255, 150, 50, 0.1); color: #ff9632; }
+        .tag-label.red { background: rgba(255, 90, 90, 0.1); color: #ff6b6b; }
+        .tag-label.purple { background: rgba(160, 120, 255, 0.1); color: #b18cff; }
         
         /* 新增：失效标签 */
         .tag-expired {
@@ -426,6 +430,17 @@
                 return match ? parseInt(match[0], 10) : 0;
             }
 
+            // 公告来自 JSON，渲染前统一转义，避免误填 HTML 破坏页面
+            function esc(value) {
+                if (value === undefined || value === null) return '';
+                return String(value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
             // 提取数据并渲染的函数
             async function fetchAndRender() {
                 try {
@@ -457,14 +472,14 @@
                         const expiredTag = isExpired ? `<span class="tag-expired" style="margin-left:10px;">已失效</span>` : '';
                         
                         html += `
-                            <a href="${topLink}" class="featured-notice ${expiredClass}">
+                            <a href="${esc(topLink)}" class="featured-notice ${expiredClass}">
                                 <div class="featured-glow"></div>
-                                <div class="badge-top">🔥 ${topNotice.tag || '置顶公告'}</div>
-                                <h2>${topNotice.title} ${expiredTag}</h2>
-                                <p>${topNotice.desc}</p>
+                                <div class="badge-top">🔥 ${esc(topNotice.tag || '置顶公告')}</div>
+                                <h2>${esc(topNotice.title)} ${expiredTag}</h2>
+                                <p>${esc(topNotice.desc)}</p>
                                 <div class="meta-info">
-                                    <span>📅 ${topNotice.date}</span>
-                                    <span>📍 ${topNotice.location || '校内'}</span>
+                                    <span>📅 ${esc(topNotice.date)}</span>
+                                    <span>📍 ${esc(topNotice.location || '校内')}</span>
                                 </div>
                             </a>
                         `;
@@ -476,8 +491,8 @@
                         normalNotices.forEach(item => {
                             // 兼容处理日期切割
                             const dateParts = item.date ? item.date.split('-') : ['0000', '00', '00']; 
-                            const yearMonth = `${dateParts[0]}.${dateParts[1]}`;
-                            const day = dateParts[2];
+                            const yearMonth = `${dateParts[0]}.${String(dateParts[1] || '00').padStart(2, '0')}`;
+                            const day = String(dateParts[2] || '00').padStart(2, '0');
                             const tagClass = item.tagColor || 'blue'; 
                             const itemLink = item.link ? item.link : '#'; 
                             
@@ -486,17 +501,17 @@
                             const expiredTag = isExpired ? `<span class="tag-expired">已失效</span>` : '';
 
                             html += `
-                                <a href="${itemLink}" class="list-item ${expiredClass}">
+                                <a href="${esc(itemLink)}" class="list-item ${expiredClass}">
                                     <div class="date-box">
                                         <span class="date-day">${day}</span>
                                         <span class="date-ym">${yearMonth}</span>
                                     </div>
                                     <div class="content-box">
-                                        <h3>${item.title} ${expiredTag}</h3>
-                                        <p>${item.desc}</p>
+                                        <h3>${esc(item.title)} ${expiredTag}</h3>
+                                        <p>${esc(item.desc)}</p>
                                     </div>
                                     <div class="action-box">
-                                        <span class="tag-label ${tagClass}">${item.tag || '公告'}</span>
+                                        <span class="tag-label ${tagClass}">${esc(item.tag || '公告')}</span>
                                         <span class="arrow-icon">→</span>
                                     </div>
                                 </a>

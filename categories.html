@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>分类导航 - 电气创新协会</title>
+    <meta name="description" content="电气创新协会全站导航：公告、赛事、项目与成果分类入口。">
+    <link rel="icon" type="image/png" href="images/favicon_multi.png">
     <!-- 引入 FontAwesome 图标库 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
@@ -170,13 +172,8 @@
                         
                         // 处理外链/内链
                         let finalLink = item.link ? item.link.trim() : '#';
-                        let isExternal = false;
-                        if (finalLink.startsWith('http://') || finalLink.startsWith('https://')) {
-                            isExternal = true;
-                        } else if (finalLink !== '#' && finalLink !== '' && finalLink.includes('.')) {
-                            finalLink = 'https://' + finalLink;
-                            isExternal = true;
-                        }
+                        // 仅 http(s):// 或 // 开头视为外链；notice.html、FenLei/speedtest.html 这类按站内相对路径处理
+                        const isExternal = /^(https?:)?\/\//i.test(finalLink);
 
                         card.href = finalLink;
                         if (isExternal) {
